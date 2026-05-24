@@ -1,0 +1,136 @@
+@use '../styles/variables' as *;
+
+.footer {
+  background: $color-dark;
+  color: rgba(255,255,255,0.7);
+  padding-top: 0;
+
+  &__chess-bar {
+    height: 8px;
+    background-image: repeating-conic-gradient(var(--color-primary) 0% 25%, rgba(255,255,255,0.15) 0% 50%);
+    background-size: 16px 8px;
+  }
+
+  .container {
+    padding-top: $sp-16;
+    padding-bottom: $sp-8;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: $sp-12;
+    padding-bottom: $sp-12;
+    border-bottom: $border-width solid rgba(255,255,255,0.1);
+
+    @include respond-to(lg) {
+      grid-template-columns: 1fr 1fr;
+      gap: $sp-8;
+    }
+
+    @include respond-to(md) {
+      grid-template-columns: 1fr;
+      gap: $sp-6;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    margin-bottom: $sp-4;
+    text-decoration: none;
+  }
+
+  &__logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    border-radius: $radius-md;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  &__logo-title {
+    font-family: $font-display;
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    color: $color-white;
+    line-height: 1;
+  }
+
+  &__logo-sub {
+    font-size: $fs-xs;
+    color: var(--color-primary-mid);
+    font-weight: $fw-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__tagline {
+    font-size: $fs-sm;
+    line-height: $lh-normal;
+    color: rgba(255,255,255,0.5);
+    max-width: 300px;
+  }
+
+  &__col {
+    h4 {
+      font-family: $font-body;
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-white;
+      margin-bottom: $sp-4;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: $sp-3;
+    }
+
+    a {
+      font-size: $fs-sm;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover { color: var(--color-primary-mid); }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $sp-6;
+
+    @include respond-to(md) {
+      flex-direction: column;
+      gap: $sp-3;
+      text-align: center;
+    }
+
+    p {
+      font-size: $fs-xs;
+      color: rgba(255,255,255,0.35);
+    }
+  }
+
+  &__bottom-links {
+    display: flex;
+    gap: $sp-4;
+
+    a {
+      font-size: $fs-xs;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      &:hover { color: rgba(255,255,255,0.6); }
+    }
+  }
+}

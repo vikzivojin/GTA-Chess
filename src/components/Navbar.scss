@@ -1,0 +1,290 @@
+@use '../styles/variables' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $navbar-height;
+  z-index: $z-sticky;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: $border-width solid var(--color-primary-alpha);
+  transition: box-shadow $transition-base;
+
+  &--scrolled {
+    box-shadow: $shadow-md;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 $sp-6;
+
+    @include respond-to(md) { padding: 0 $sp-4; }
+  }
+
+  // ── Logo ──────────────────────────────────────────────────────────
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    text-decoration: none;
+
+    &-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-primary);
+      border-radius: $radius-md;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: $fw-bold;
+      flex-shrink: 0;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    &-title {
+      font-family: $font-display;
+      font-size: $fs-lg;
+      font-weight: $fw-bold;
+      color: $color-dark;
+      letter-spacing: -0.02em;
+    }
+
+    &-sub {
+      font-family: $font-body;
+      font-size: $fs-xs;
+      color: var(--color-primary);
+      font-weight: $fw-medium;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  // ── Nav Links ────────────────────────────────────────────────────
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: $sp-1;
+    list-style: none;
+
+    @include respond-to(lg) { display: none; }
+  }
+
+  &__link {
+    a {
+      display: flex;
+      align-items: center;
+      gap: $sp-2;
+      padding: $sp-2 $sp-3;
+      border-radius: $radius-md;
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: lighten($color-dark, 20%);
+      text-decoration: none;
+      transition: all $transition-fast;
+
+      .link-icon { font-size: 0.95rem; }
+
+      &:hover {
+        background: var(--color-primary-alpha);
+        color: var(--color-primary);
+      }
+
+      &.active {
+        background: var(--color-primary-alpha);
+        color: var(--color-primary);
+        font-weight: $fw-semibold;
+      }
+    }
+  }
+
+  // ── Right Side ────────────────────────────────────────────────────
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+  }
+
+  // ── Theme Picker ─────────────────────────────────────────────────
+  &__theme-btn {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-2 $sp-3;
+    border: $border-width solid var(--color-primary-mid);
+    border-radius: $radius-md;
+    background: transparent;
+    font-size: $fs-xs;
+    font-family: $font-body;
+    font-weight: $fw-medium;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: var(--color-primary-alpha);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      flex-shrink: 0;
+    }
+  }
+
+  // ── Hamburger ─────────────────────────────────────────────────────
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $sp-2;
+
+    @include respond-to(lg) { display: flex; }
+
+    span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: $color-dark;
+      border-radius: $radius-full;
+      transition: all $transition-base;
+    }
+
+    &--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    &--open span:nth-child(2) { opacity: 0; }
+    &--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  // ── Mobile Menu ───────────────────────────────────────────────────
+  &__mobile {
+    display: none;
+    position: absolute;
+    top: $navbar-height;
+    left: 0;
+    right: 0;
+    background: $color-white;
+    border-bottom: $border-width solid var(--color-primary-alpha);
+    padding: $sp-4;
+    box-shadow: $shadow-lg;
+
+    &--open { display: block; }
+
+    @include respond-to(lg) { &--open { display: block; } }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: $sp-1;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: $sp-3;
+      padding: $sp-3 $sp-4;
+      border-radius: $radius-md;
+      font-size: $fs-base;
+      font-weight: $fw-medium;
+      color: $color-dark;
+      text-decoration: none;
+
+      &:hover, &.active {
+        background: var(--color-primary-alpha);
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+// ── Theme Picker Dropdown ─────────────────────────────────────────────────────
+.theme-picker {
+  position: relative;
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + $sp-2);
+    right: 0;
+    background: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-xl;
+    border: $border-width solid var(--color-primary-alpha);
+    padding: $sp-4;
+    width: 240px;
+    z-index: $z-dropdown;
+    animation: fadeDown 200ms ease both;
+  }
+
+  &__title {
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: lighten($color-dark, 40%);
+    margin-bottom: $sp-3;
+  }
+
+  &__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $sp-2;
+    margin-bottom: $sp-4;
+  }
+
+  &__swatch {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: $radius-md;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover { transform: scale(1.1); }
+    &--active { border-color: $color-dark; box-shadow: $shadow-sm; }
+  }
+
+  &__custom {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    padding-top: $sp-3;
+    border-top: $border-width solid $color-mid;
+
+    label {
+      font-size: $fs-xs;
+      font-weight: $fw-medium;
+      color: lighten($color-dark, 20%);
+    }
+
+    input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: $radius-sm;
+      cursor: pointer;
+      padding: 0;
+    }
+  }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

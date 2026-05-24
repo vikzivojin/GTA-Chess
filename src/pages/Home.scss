@@ -1,0 +1,422 @@
+@use '../styles/variables' as *;
+
+// ─── Hero ──────────────────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: $color-dark;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-conic-gradient(
+      rgba(255,255,255,0.03) 0% 25%,
+      transparent 0% 50%
+    );
+    background-size: 80px 80px;
+  }
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--color-primary-glow), transparent);
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding: $sp-20 0;
+    text-align: center;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-2 $sp-4;
+    border: $border-width solid var(--color-primary-mid);
+    border-radius: $radius-full;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-mid);
+    margin-bottom: $sp-6;
+    animation: fadeUp 600ms ease both;
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 6vw, $fs-4xl);
+    font-family: $font-display;
+    font-weight: $fw-bold;
+    color: $color-white;
+    line-height: $lh-tight;
+    margin-bottom: $sp-6;
+    animation: fadeUp 600ms 100ms ease both;
+
+    em {
+      font-style: italic;
+      color: var(--color-primary-mid);
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-md;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    margin: 0 auto $sp-10;
+    line-height: $lh-normal;
+    animation: fadeUp 600ms 200ms ease both;
+  }
+
+  &__ctas {
+    display: flex;
+    gap: $sp-4;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 600ms 300ms ease both;
+  }
+
+  &__btn-primary {
+    padding: $sp-4 $sp-8;
+    background: var(--color-primary);
+    color: $color-white;
+    border: none;
+    border-radius: $radius-lg;
+    font-family: $font-body;
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+
+    &:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--color-primary-glow);
+      color: $color-white;
+    }
+  }
+
+  &__btn-outline {
+    padding: $sp-4 $sp-8;
+    background: transparent;
+    color: $color-white;
+    border: $border-width solid rgba(255,255,255,0.3);
+    border-radius: $radius-lg;
+    font-family: $font-body;
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+
+    &:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.07);
+      color: $color-white;
+    }
+  }
+
+  &__stats {
+    display: flex;
+    gap: $sp-12;
+    justify-content: center;
+    margin-top: $sp-16;
+    padding-top: $sp-10;
+    border-top: $border-width solid rgba(255,255,255,0.08);
+    animation: fadeUp 600ms 400ms ease both;
+
+    @include respond-to(sm) {
+      gap: $sp-8;
+    }
+  }
+
+  &__stat {
+    text-align: center;
+
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: $fs-2xl;
+      font-weight: $fw-bold;
+      color: var(--color-primary-mid);
+      line-height: 1;
+    }
+
+    span {
+      font-size: $fs-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      margin-top: $sp-1;
+      display: block;
+    }
+  }
+}
+
+// ─── Feature Cards ─────────────────────────────────────────────────────────
+.features {
+  padding: $sp-24 0;
+  background: $color-off-white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $sp-6;
+
+    @include respond-to(lg) { grid-template-columns: 1fr 1fr; }
+    @include respond-to(md) { grid-template-columns: 1fr; }
+  }
+}
+
+.feature-card {
+  background: $color-white;
+  border-radius: $radius-xl;
+  padding: $sp-8;
+  box-shadow: $shadow-sm;
+  border: $border-width solid transparent;
+  transition: all $transition-slow;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $transition-slow;
+  }
+
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
+    border-color: var(--color-primary-alpha);
+
+    &::before { transform: scaleX(1); }
+
+    .feature-card__arrow { transform: translateX(4px); }
+  }
+
+  &__icon {
+    width: 52px;
+    height: 52px;
+    background: var(--color-primary-alpha);
+    border-radius: $radius-lg;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    margin-bottom: $sp-5;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: $color-dark;
+    margin-bottom: $sp-3;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    color: lighten($color-dark, 30%);
+    line-height: $lh-normal;
+    margin-bottom: $sp-5;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__count {
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    color: var(--color-primary);
+    background: var(--color-primary-alpha);
+    padding: $sp-1 $sp-3;
+    border-radius: $radius-full;
+  }
+
+  &__arrow {
+    color: var(--color-primary);
+    font-size: $fs-lg;
+    transition: transform $transition-base;
+  }
+}
+
+// ─── Recent Activity / Preview ─────────────────────────────────────────────
+.preview {
+  padding: $sp-24 0;
+  background: $color-white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-8;
+
+    @include respond-to(md) { grid-template-columns: 1fr; }
+  }
+}
+
+.preview-list {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $sp-6;
+
+    h3 {
+      font-size: $fs-xl;
+    }
+
+    a {
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: var(--color-primary);
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-3;
+  }
+}
+
+.preview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-4;
+  padding: $sp-4;
+  border-radius: $radius-lg;
+  border: $border-width solid $color-mid;
+  transition: all $transition-fast;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-primary-mid);
+    background: var(--color-primary-alpha);
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary-alpha);
+    border-radius: $radius-md;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-weight: $fw-semibold;
+    font-size: $fs-sm;
+    color: $color-dark;
+    margin-bottom: $sp-1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__detail {
+    font-size: $fs-xs;
+    color: lighten($color-dark, 40%);
+  }
+
+  &__tag {
+    flex-shrink: 0;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    padding: $sp-1 $sp-2;
+    border-radius: $radius-sm;
+    background: var(--color-primary-alpha);
+    color: var(--color-primary);
+  }
+}
+
+// ─── CTA Banner ────────────────────────────────────────────────────────────
+.cta-banner {
+  padding: $sp-24 0;
+  background: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-conic-gradient(
+      rgba(255,255,255,0.06) 0% 25%, transparent 0% 50%
+    );
+    background-size: 60px 60px;
+  }
+
+  &__content {
+    position: relative;
+    text-align: center;
+
+    h2 {
+      color: $color-white;
+      font-size: $fs-3xl;
+      margin-bottom: $sp-4;
+
+      @include respond-to(md) { font-size: $fs-2xl; }
+    }
+
+    p {
+      color: rgba(255,255,255,0.75);
+      font-size: $fs-md;
+      max-width: 480px;
+      margin: 0 auto $sp-8;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    padding: $sp-4 $sp-8;
+    background: $color-white;
+    color: var(--color-primary);
+    border-radius: $radius-lg;
+    font-family: $font-body;
+    font-weight: $fw-semibold;
+    font-size: $fs-base;
+    text-decoration: none;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+      color: var(--color-primary-dark);
+    }
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
