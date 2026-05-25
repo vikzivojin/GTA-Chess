@@ -3,7 +3,7 @@
 .map-page {
   display: grid;
   grid-template-columns: 320px 1fr;
-  height: calc(100vh - #{$navbar-height} - 180px);
+  height: calc(100vh - #{$navbar-height} - 0px);
   min-height: 500px;
 
   @include respond-to(lg) {

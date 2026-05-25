@@ -11,7 +11,7 @@ const MEETUPS = [
   },
   {
     icon: '♜', name: 'Pub Chess at Liberty Village', type: 'Pub',
-    desc: 'Competitive blitz tournament in Liberty Village at Left Field Brewery. A great way to spend a Tuesday night.',
+    desc: 'Competitive blitz tournament in Liberty Village at Left Field Brewery.',
     location: 'Left Field Brewery, Liberty Village', day: 'Tuesdays', time: '8:00 PM', freq: 'Weekly',
     timeControl: '3+2', rounds: 5, price: '$10',
     website: 'https://www.instagram.com/pubchesstoronto/',
@@ -19,16 +19,23 @@ const MEETUPS = [
   {
     icon: '♝', name: 'Chess in the Park', type: 'Outdoor',
     desc: 'Alternating Saturday/Sunday meetup in Toronto parks during summer and coffee shops in winter. Check the website each week for the current location.',
-    location: 'Parks (summer) / Coffee shops (winter) — see website', day: 'Sat & Sun (alternating)', time: '2:00 PM', freq: 'Weekly',
+    location: 'Parks (summer) / Coffee shops (winter)', day: 'Sat & Sun (alternating)', time: '2:00 PM', freq: 'Weekly',
     timeControl: '5+5', rounds: 7, price: 'Free (please buy something at the coffee shop)',
     website: 'https://www.facebook.com/groups/chessinthepark',
   },
   {
     icon: '♞', name: 'Hart House Chess Club', type: 'University',
-    desc: 'Casual drop-in chess at the University of Toronto\'s Hart House. Open to the public — no membership required.',
+    desc: 'Casual drop-in chess at the University of Toronto\'s Hart House. Open to the public.',
     location: 'Hart House, University of Toronto', day: 'Fridays', time: '4:00 PM', freq: 'Weekly',
     timeControl: 'Any', rounds: 'Casual play', price: 'Free',
     website: 'https://harthousechess.com/',
+  },
+  {
+    icon: '♜', name: 'Dufferin Mall Chess Club', type: 'Casual',
+    desc: 'Casual drop-in chess at Dufferin Mall food court',
+    location: 'Dufferin Mall Food Court', day: 'Tuesdays', time: '6:15 PM', freq: 'Weekly',
+    timeControl: 'Any', rounds: 'Casual play', price: 'Free',
+    website: 'https://www.instagram.com/chess.dufferinmall/',
   },
 ];
 
