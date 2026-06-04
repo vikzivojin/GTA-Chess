@@ -3,15 +3,28 @@ import { Link } from 'react-router-dom';
 import './Home.scss';
 
 const CLUBS = [
-  { icon: '♜', name: 'Annex Chess Club', location: 'Bloor & Bathurst, Toronto', type: 'All levels' },
-  { icon: '♝', name: 'Chess4Win', location: 'Markham', type: 'All levels' },
+  { icon: '♝', name: 'Annex Chess Club',       location: 'Bloor & Bathurst, Toronto', type: 'All levels' },
+  { icon: '♝', name: 'Burlington Chess Club',   location: 'Burlington',                type: 'All levels' },
+  { icon: '♝', name: 'Chess4Win',               location: 'Markham',                   type: 'All levels' },
+  { icon: '♝', name: 'Mississauga Chess Club',  location: 'Mississauga',               type: 'All levels' },
+  { icon: '♝', name: 'Scarborough Chess Club',  location: 'Scarborough',               type: 'All levels' },
+  { icon: '♝', name: 'Willowdale Chess Club',   location: 'North York',                type: 'All levels' },
 ];
 
 const MEETUPS = [
-  { icon: '♟', name: 'Pub Chess at the Madison', location: 'Madison Ave Pub · Wed 7:45pm', type: 'Pub' },
-  { icon: '♜', name: 'Pub Chess at Liberty Village', location: 'Left Field Brewery · Tue 8pm', type: 'Pub' },
-  { icon: '♝', name: 'Chess in the Park', location: 'Parks/Coffee Shops · Sat & Sun 2pm', type: 'Outdoor' },
-  { icon: '♞', name: 'Hart House Chess Club', location: 'Hart House, UofT · Fri 4pm', type: 'University' },
+  { icon: '♟', name: 'Pub Chess at the Madison',     location: 'Madison Ave Pub · Wed 7:45pm',           type: 'Pub' },
+  { icon: '♜', name: 'Pub Chess at Liberty Village', location: 'Left Field Brewery · Tue 8pm',           type: 'Pub' },
+  { icon: '♝', name: 'Chess in the Park',            location: 'Parks/Coffee Shops · Sat & Sun 1:30pm',  type: 'Outdoor' },
+  { icon: '♞', name: 'Hart House Chess Club',        location: 'Hart House, UofT · Fri 4pm',             type: 'University' },
+  { icon: '♜', name: 'Dufferin Mall Chess Club',     location: 'Dufferin Mall · Tue 6:15pm',             type: 'Casual' },
+  { icon: '♜', name: 'Elmira Chess Club',            location: 'Woolwich Memorial Centre · Sun 12:30pm', type: 'Casual' },
+];
+
+const BOARDS = [
+  { icon: '♝', name: 'Manor Community Green', location: 'Toronto',   boards: 2, condition: 'Good' },
+  { icon: '♝', name: 'Sheppard East Park',    location: 'Toronto',   boards: 1, condition: 'Slightly Worn' },
+  { icon: '♝', name: 'Seaton Park',           location: 'Toronto',   boards: 5, condition: 'Very Worn' },
+  { icon: '♝', name: 'Stratford',             location: 'Stratford', boards: 2, condition: 'Good' },
 ];
 
 export default function Home() {
@@ -24,14 +37,13 @@ export default function Home() {
         <div className="hero__glow" />
         <div className="container">
           <div className="hero__content">
-            <div className="hero__tag">♟ Greater Toronto Area</div>
             <h1 className="hero__title">
               Chess is everywhere<br />
-              in <em>Toronto.</em><br />
+              in Toronto.<br />
               Find your game.
             </h1>
             <p className="hero__subtitle">
-              Discover formal clubs, casual meetups, and public chess boards across the GTA — all in one place.
+              Discover formal clubs, casual meetups, and public chess boards across the GTA.
             </p>
             <div className="hero__ctas">
               <Link to="/map" className="hero__btn-primary">
@@ -60,7 +72,7 @@ export default function Home() {
                 Established chess clubs with regular tournaments, rating events, and membership programs. From beginner-friendly to competitive leagues.
               </p>
               <div className="feature-card__meta">
-                <span className="feature-card__count">2 clubs</span>
+                <span className="feature-card__count">17 clubs</span>
                 <span className="feature-card__arrow">→</span>
               </div>
             </Link>
@@ -72,7 +84,7 @@ export default function Home() {
                 Drop-in games at coffee shops, parks, and community spaces. No commitment needed — just show up and play.
               </p>
               <div className="feature-card__meta">
-                <span className="feature-card__count">4 weekly</span>
+                <span className="feature-card__count">7 weekly</span>
                 <span className="feature-card__arrow">→</span>
               </div>
             </Link>
@@ -84,7 +96,7 @@ export default function Home() {
                 Permanent outdoor and indoor chess boards in parks, libraries, and public spaces across the GTA, with photos and directions.
               </p>
               <div className="feature-card__meta">
-                <span className="feature-card__count">Coming soon</span>
+                <span className="feature-card__count">4 boards</span>
                 <span className="feature-card__arrow">→</span>
               </div>
             </Link>
@@ -136,6 +148,27 @@ export default function Home() {
             </div>
 
           </div>
+
+          {/* ── Boards Preview ──────────────────────────── */}
+          <div className="preview-list" style={{ marginTop: '2rem' }}>
+            <div className="preview-list__header">
+              <h3>Public Boards</h3>
+              <Link to="/boards">View all →</Link>
+            </div>
+            <div className="preview-list__items">
+              {BOARDS.map(b => (
+                <Link to="/boards" className="preview-item" key={b.name}>
+                  <div className="preview-item__icon">{b.icon}</div>
+                  <div className="preview-item__content">
+                    <div className="preview-item__name">{b.name}</div>
+                    <div className="preview-item__detail">♙ {b.location} · {b.boards} {b.boards === 1 ? 'board' : 'boards'}</div>
+                  </div>
+                  <span className="preview-item__tag">{b.condition}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
 

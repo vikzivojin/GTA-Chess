@@ -7,17 +7,13 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: $color-dark;
+  background-image: url('../../public/images/hero/chess-skyline.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  //background: $color-dark;
 
-  &__bg {
-    position: absolute;
-    inset: 0;
-    background-image: repeating-conic-gradient(
-      rgba(255,255,255,0.03) 0% 25%,
-      transparent 0% 50%
-    );
-    background-size: 80px 80px;
-  }
+  
 
   &__glow {
     position: absolute;
@@ -54,9 +50,18 @@
     font-family: $font-display;
     font-weight: $fw-bold;
     color: $color-white;
+    //opacity: .8;
     line-height: $lh-tight;
     margin-bottom: $sp-6;
-    animation: fadeUp 600ms 100ms ease both;
+    @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px); }
+    to {
+      opacity: 1;
+      transform: translateY(0)}
+}
+    animation: fadeInUp 3000ms ease-in;
 
     em {
       font-style: italic;
@@ -66,11 +71,23 @@
 
   &__subtitle {
     font-size: $fs-md;
-    color: rgba(255,255,255,0.6);
+    color: rgba(255, 255, 255, 1);
     max-width: 520px;
     margin: 0 auto $sp-10;
     line-height: $lh-normal;
-    animation: fadeUp 600ms 200ms ease both;
+    
+
+    @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(0px); }
+        to {
+          opacity: 1;
+          transform: translateY(0)}
+        }
+        animation: fadeInUp 4000ms ease-in;
+
+    
   }
 
   &__ctas {
@@ -78,7 +95,16 @@
     gap: $sp-4;
     justify-content: center;
     flex-wrap: wrap;
-    animation: fadeUp 600ms 300ms ease both;
+
+    @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(0px); }
+    to {
+      opacity: 1;
+      transform: translateY(0)}
+    }
+    animation: fadeInUp 4000ms ease-in;
   }
 
   &__btn-primary {

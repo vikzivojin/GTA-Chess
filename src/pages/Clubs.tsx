@@ -114,6 +114,13 @@ const CLUBS = [
     founded: null,
     website: 'https://victorychessclub.ca/',
   },
+  {
+    icon: '♝', name: 'Willowdale Chess Club', location: 'Earl Bales Community Centre, 4169 Bathurst St, North York',
+    type: 'All levels',
+    desc: 'We are a volunteer-run chess club located in the North York area of Toronto. Founded more than 40 years ago, the Willowdale Chess Club is proud to be one of the longest running community-based chess clubs in Canada.',
+    founded: null,
+    website: 'https://willowdalechess.blogspot.com/',
+  },
   
 ];
 

@@ -53,6 +53,7 @@ const LOCATIONS = [
   { type: 'club',   name: 'Toronto Chess Centre - North', area: 'Markham',          lat: 43.8361, lng: -79.3772, desc: 'All levels',           website: 'https://torontochesscentre.com/' },
   { type: 'club',   name: 'Victory Chess Club - Alderwood',area: 'Etobicoke',       lat: 43.6017, lng: -79.5470, desc: 'Youth',                website: 'https://victorychessclub.ca/' },
   { type: 'club',   name: 'Victory Chess Club - Olympium',area: 'Etobicoke',        lat: 43.6503, lng: -79.5844, desc: 'Youth',                website: 'https://victorychessclub.ca/' },
+  { type: 'club',   name: 'Willowdale Chess Club',        area: 'North York',       lat: 43.7546, lng: -79.4340, desc: 'All levels',           website: 'https://willowdalechess.blogspot.com/' },
   
   { type: 'meetup', name: 'Dufferin Mall Chess Club',     area: 'Dufferin Mall',    lat: 43.6546, lng: -79.4352, desc: 'Tue 6:15pm · Free',                 website: 'https://www.instagram.com/chess.dufferinmall/' },
   { type: 'meetup', name: 'Elmira Chess Club',            area: 'Elmira',           lat: 43.5965, lng: -80.5652, desc: 'Sun 12:30pm · Free',                website: 'https://elmira-chess-club.up.railway.app/' },
