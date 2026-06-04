@@ -3,25 +3,25 @@ import './Listings.scss';
 
 const MEETUPS = [
   {
-    icon: '♟', name: 'Pub Chess at the Madison', type: 'Pub',
-    desc: 'Weekly pub chess tournament at the iconic Madison Avenue Pub. Entry includes a food and drink ticket.',
-    location: 'Madison Avenue Pub', day: 'Wednesdays', time: '7:45 PM', freq: 'Weekly',
-    timeControl: '3+2', rounds: 5, price: '$15 (includes food/drink ticket)',
-    website: 'https://www.instagram.com/pubchesstoronto/',
-  },
-  {
-    icon: '♜', name: 'Pub Chess at Liberty Village', type: 'Pub',
-    desc: 'Competitive blitz tournament in Liberty Village at Left Field Brewery.',
-    location: 'Left Field Brewery, Liberty Village', day: 'Tuesdays', time: '8:00 PM', freq: 'Weekly',
-    timeControl: '3+2', rounds: 5, price: '$10',
-    website: 'https://www.instagram.com/pubchesstoronto/',
-  },
-  {
     icon: '♝', name: 'Chess in the Park', type: 'Outdoor',
     desc: 'Alternating Saturday/Sunday meetup in Toronto parks during summer and coffee shops in winter. Check the website each week for the current location.',
-    location: 'Parks (summer) / Coffee shops (winter)', day: 'Sat & Sun (alternating)', time: '2:00 PM', freq: 'Weekly',
+    location: 'Parks (summer) / Coffee shops (winter)', day: 'Sat & Sun (alternating)', time: '1:30 PM', freq: 'Weekly',
     timeControl: '5+5', rounds: 7, price: 'Free (please buy something at the coffee shop)',
     website: 'https://www.facebook.com/groups/chessinthepark',
+  },
+  {
+    icon: '♜', name: 'Dufferin Mall Chess Club', type: 'Casual',
+    desc: 'Casual drop-in chess at Dufferin Mall food court',
+    location: 'Dufferin Mall Food Court', day: 'Tuesdays', time: '6:15 PM', freq: 'Weekly',
+    timeControl: 'Any', rounds: null, price: 'Free',
+    website: 'https://www.instagram.com/chess.dufferinmall/',
+  },
+  {
+    icon: '♜', name: 'Elmira Chess Club', type: 'Casual',
+    desc: 'A small but passionate group of players who meet in the Hub room of Woolwich Memorial Centre every Sunday.',
+    location: 'Elmira Ontario\'s Woolwich Memorial Centre ', day: 'Sundays', time: '12:30 PM', freq: 'Weekly',
+    timeControl: 'Any', rounds: null, price: 'Free',
+    website: 'https://elmira-chess-club.up.railway.app/',
   },
   {
     icon: '♞', name: 'Hart House Chess Club', type: 'University',
@@ -31,15 +31,31 @@ const MEETUPS = [
     website: 'https://harthousechess.com/',
   },
   {
-    icon: '♜', name: 'Dufferin Mall Chess Club', type: 'Casual',
-    desc: 'Casual drop-in chess at Dufferin Mall food court',
-    location: 'Dufferin Mall Food Court', day: 'Tuesdays', time: '6:15 PM', freq: 'Weekly',
-    timeControl: 'Any', rounds: 'Casual play', price: 'Free',
-    website: 'https://www.instagram.com/chess.dufferinmall/',
+    icon: '♟', name: 'Pub Chess at the Madison', type: 'Pub',
+    desc: 'Weekly blitz pub chess tournament at the Madison Avenue Pub. Entry includes a food and drink ticket.',
+    location: 'Madison Avenue Pub', day: 'Wednesdays', time: '7:45 PM', freq: 'Weekly',
+    timeControl: '3+2', rounds: 5, price: '$15 (includes food/drink ticket)',
+    website: 'https://www.instagram.com/pubchesstoronto/',
   },
+  {
+    icon: '♜', name: 'Pub Chess at Liberty Village', type: 'Pub',
+    desc: 'Weekly blitz tournament in Liberty Village at Left Field Brewery.',
+    location: 'Left Field Brewery, Liberty Village', day: 'Tuesdays', time: '8:00 PM', freq: 'Weekly',
+    timeControl: '3+2', rounds: 5, price: '$10',
+    website: 'https://www.instagram.com/pubchesstoronto/',
+  },
+  {
+    icon: '♜', name: 'Simcoe County Liberty Village', type: 'Library',
+    desc: 'Casual chess on the 1st and 3rd Wednesday of each month',
+    location: 'Left Field Brewery, Liberty Village', day: '1st and 3rd Wedsdays', time: '6:30 PM', freq: 'Semi-monthly',
+    timeControl: 'Casual', rounds: null, price: 'Free',
+    website: 'https://www.facebook.com/profile.php?id=61556847945428',
+  },
+  
+  
 ];
 
-const TYPES = ['All', 'Pub', 'Outdoor', 'University'];
+const TYPES = ['All', 'Pub', 'Outdoor', 'University', 'Casual', 'Library'];
 
 export default function Meetups() {
   const [search, setSearch] = useState('');
@@ -58,7 +74,7 @@ export default function Meetups() {
           <div className="page-hero__content">
             <span className="page-hero__tag">♟ Community</span>
             <h1>Casual Meetups</h1>
-            <p>Informal chess gatherings across the GTA. No registration, no pressure — just show up and play.</p>
+            <p>Informal chess gatherings across the GTA. No registration. just show up and play.</p>
           </div>
         </div>
       </section>
