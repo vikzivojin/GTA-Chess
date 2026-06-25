@@ -63,6 +63,7 @@ const LOCATIONS = [
   { type: 'meetup', name: 'Pub Chess at Liberty Village', area: 'Liberty Village',  lat: 43.6382, lng: -79.4207, desc: 'Tue 8pm · $10',                     website: 'https://www.instagram.com/pubchesstoronto/' },
   { type: 'meetup', name: 'Simcoe County Chess Club',     area: 'Barrie',           lat: 44.3546, lng: -79.6470, desc: '1st and 3rd Wed 6:30pm · Free',     website: 'https://www.facebook.com/profile.php?id=61556847945428' },
   
+  { type: 'board',  name: 'Bayview Village Park',         area: 'North York',       lat: 43.7726,   lng: -79.3891,   desc: '2 boards · Good · Loud',         image: '/images/boards/bayview-village-park.jpg' },
   { type: 'board',  name: 'Cawthra Playground',           area: 'Old Toronto',      lat: 43.6760,   lng: -79.4140,   desc: '1 board · Good · Quiet',         image: '/images/boards/cawthra-playground.jpg' },
   { type: 'board',  name: 'Centre Island - Franklin Children\'s Garden',area: 'Toronto Island',lat: 43.6167,lng: -79.3759, desc: '1 board · Good · Quiet',         image: '/images/boards/centre-island.jpg' },
   { type: 'board',  name: 'Charles G. Williams Park',     area: 'Old Toronto',      lat: 43.6476,   lng: -79.4435,   desc: '3 boards · Good · Quiet',         image: '/images/boards/charles-g-williams-park.jpg' },
